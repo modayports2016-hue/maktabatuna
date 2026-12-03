@@ -687,7 +687,16 @@ function place(){var b=document.getElementById("bsh");if(b&&box.parentNode!==b)b
       var d=document.getElementById("detail"); if(d)d.classList.add("hid");
       var pg=document.getElementById("pocket")||document.querySelector("section");
       var s1=document.getElementById("mksearch");
+      var cats=document.getElementById("cats"), shelf=document.getElementById("shelf");
       if(s1&&pg&&pg.parentNode){ pg.parentNode.insertBefore(s1,pg.nextSibling); }
+      if(cats&&s1&&s1.parentNode){ s1.parentNode.insertBefore(cats,s1.nextSibling); }
+      if(shelf&&cats&&cats.parentNode){ cats.parentNode.insertBefore(shelf,cats.nextSibling); }
+      var dl=document.getElementById("download");
+      var ft=document.querySelector("footer");
+      if(dl&&dl.parentNode){
+        if(ft&&ft.parentNode){ ft.parentNode.insertBefore(dl,ft); }
+        else { dl.parentNode.appendChild(dl); }
+      }
       // hide any legacy block that lists old sample books
       [].slice.call(document.querySelectorAll("section,div")).forEach(function(e){
         if(e.id==="mksearch"||e.closest&&e.closest("#mksearch"))return;
