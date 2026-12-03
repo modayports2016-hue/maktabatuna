@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>علم العالمين — المكتبة الصوتية</title>
+<meta name="theme-color" content="#0b1424">
+<style>
+:root{--navy:#0b1424;--navy2:#142238;--gold:#d9b66f;--gold2:#f0cf8a;--ink:#f6f3ec;--muted:#9aa7b8;--line:rgba(217,182,111,.22);--card:#101b2e}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--navy);color:var(--ink);font-family:"Segoe UI","Noto Naskh Arabic","Tahoma",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:40;background:rgba(11,20,36,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.top .row{display:flex;align-items:center;gap:14px;height:62px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px;white-space:nowrap}
+.brand .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(145deg,#142238,#0b1424);border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold2);font-size:15px}
+nav.mainnav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.mainnav::-webkit-scrollbar{display:none}
+nav.mainnav a{padding:8px 12px;border-radius:9px;font-size:14px;color:var(--muted);white-space:nowrap}
+nav.mainnav a.on,nav.mainnav a:hover{color:var(--gold2);background:rgba(217,182,111,.09)}
+.search{margin-inline-start:auto;display:flex;align-items:center;gap:8px;background:var(--navy2);border:1px solid var(--line);border-radius:11px;padding:7px 11px;min-width:200px}
+.search input{background:transparent;border:0;outline:0;color:var(--ink);font-size:14px;width:100%;font-family:inherit}
+.search input::placeholder{color:var(--muted)}
+.btn{border:1px solid var(--gold);background:transparent;color:var(--gold2);border-radius:10px;padding:8px 14px;font-size:14px}
+.btn.solid{background:linear-gradient(145deg,#e8c982,#c99a3f);color:#20180a;border:0;font-weight:700}
+.btn.sm{padding:5px 10px;font-size:13px;border-radius:8px}
+main{min-height:70vh;padding-bottom:130px}
+.hero{padding:34px 0 18px}
+.hero h1{margin:0 0 10px;font-size:29px;line-height:1.35}
+.hero p{margin:0;color:var(--muted);font-size:15px;line-height:1.9;max-width:640px}
+.stats{display:flex;gap:22px;margin-top:18px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.stats b{color:var(--gold2);font-size:16px}
+h2.sec{font-size:19px;margin:26px 0 12px;display:flex;align-items:center;gap:10px}
+h2.sec:before{content:"";width:4px;height:18px;border-radius:3px;background:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:.15s}
+.card:hover{border-color:var(--line);transform:translateY(-2px)}
+.cover{aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px;text-align:center;background:linear-gradient(160deg,#16243c,#0d1728);position:relative}
+.cover img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.cover .ph{font-size:13px;line-height:1.6;color:var(--gold2);font-weight:700;z-index:1}
+.cover .orn{position:absolute;inset:8px;border:1px solid rgba(217,182,111,.3);border-radius:8px;pointer-events:none}
+.card .meta{padding:9px 10px 11px}
+.card .t{font-size:13.5px;line-height:1.5;margin:0 0 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:40px}
+.card .s{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rail{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.rail .card{min-width:150px;max-width:150px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--muted);background:transparent}
+.chip.on{background:rgba(217,182,111,.14);color:var(--gold2);border-color:var(--gold)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.toolbar select,.toolbar input{background:var(--navy2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-family:inherit;font-size:13.5px}
+.bookhead{display:flex;gap:18px;margin:20px 0;flex-wrap:wrap}
+.bookhead .bigcover{width:168px;aspect-ratio:3/4;border-radius:14px;overflow:hidden;position:relative;flex-shrink:0}
+.bookhead h1{font-size:23px;margin:0 0 8px;line-height:1.4}
+.bookhead .sub{color:var(--muted);font-size:14px;line-height:1.9}
+.bookhead .desc{font-size:13.5px;line-height:2;color:#cfd8e3;margin-top:10px;max-width:760px}
+.chlist{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:8px}
+.chlist li{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:11px 13px}
+.chlist li.on{border-color:var(--gold);background:rgba(217,182,111,.08)}
+.chlist .n{width:26px;height:26px;border-radius:8px;background:var(--navy2);display:grid;place-items:center;font-size:12px;color:var(--gold2);flex-shrink:0}
+.chlist .tt{flex:1;font-size:13.5px;line-height:1.6}
+.chlist .du{font-size:12px;color:var(--muted);white-space:nowrap}
+.empty{color:var(--muted);font-size:14px;padding:26px 0;text-align:center}
+footer.ft{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 30px;color:var(--muted);font-size:12.5px;text-align:center}
+/* player */
+#player{position:fixed;inset-inline:0;bottom:0;z-index:60;background:rgba(12,21,37,.98);border-top:1px solid var(--line);backdrop-filter:blur(10px);display:none}
+#player.on{display:block}
+#player .prow{max-width:1180px;margin:0 auto;padding:9px 16px 11px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#player .pinfo{min-width:150px;flex:1}
+#player .pinfo b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#player .pinfo span{font-size:11.5px;color:var(--muted)}
+#player .pseekrow{display:flex;align-items:center;gap:9px;width:100%;order:3}
+#player input[type=range]{-webkit-appearance:none;appearance:none;height:4px;border-radius:4px;background:rgba(217,182,111,.28);outline:0;flex:1}
+#player input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:var(--gold2);border:0}
+#player .t{font-size:11.5px;color:var(--muted);min-width:38px;text-align:center}
+.pbtns{display:flex;align-items:center;gap:6px}
+.pbtns button{background:var(--navy2);border:1px solid var(--line);color:var(--ink);border-radius:9px;height:34px;min-width:34px;font-size:13px;padding:0 8px}
+.pbtns button.main{background:linear-gradient(145deg,#e8c982,#c99a3f);color:#20180a;border:0;font-weight:700;min-width:44px}
+.pbtns button.on{background:rgba(217,182,111,.18);color:var(--gold2);border-color:var(--gold)}
+.menu{position:absolute;bottom:64px;inset-inline-start:16px;background:#0f1c31;border:1px solid var(--line);border-radius:13px;padding:10px;display:none;flex-direction:column;gap:6px;min-width:190px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.menu.on{display:flex}
+.menu button{background:transparent;border:0;color:var(--ink);text-align:start;padding:9px 11px;border-radius:9px;font-size:13.5px}
+.menu button:hover{background:rgba(217,182,111,.12);color:var(--gold2)}
+/* modal */
+.shade{position:fixed;inset:0;background:rgba(3,7,14,.72);z-index:80;display:none}
+.shade.on{display:block}
+.modal{position:fixed;z-index:81;top:50%;left:50%;transform:translate(-50%,-50%);width:min(420px,92vw);background:#0f1c31;border:1px solid var(--line);border-radius:18px;padding:22px;display:none}
+.modal.on{display:block}
+.modal h3{margin:0 0 6px;font-size:18px}
+.modal p.hint{margin:0 0 14px;color:var(--muted);font-size:12.5px;line-height:1.8}
+.modal label{display:block;font-size:12.5px;color:var(--muted);margin:10px 0 5px}
+.modal input{width:100%;background:var(--navy2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--ink);font-family:inherit;font-size:14px}
+.modal .acts{display:flex;gap:9px;margin-top:16px;flex-wrap:wrap}
+.modal .err{color:#f19a9a;font-size:12.5px;margin-top:10px;line-height:1.7;min-height:16px}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:#14243d;border:1px solid var(--line);color:var(--ink);padding:10px 16px;border-radius:11px;font-size:13px;z-index:90;opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:720px){
+ .hero h1{font-size:23px}
+ .search{min-width:0;flex:1}
+ .brand span.name{display:none}
+ .bookhead .bigcover{width:118px}
+ #player .pinfo{min-width:0}
+ .grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap row">
+    <a class="brand" href="#/"><span class="mark">◉</span><span class="name">علم العالمين</span></a>
+    <nav class="mainnav" id="nav">
+      <a href="#/" data-v="home">الرئيسية</a>
+      <a href="#/books" data-v="books">الكتب</a>
+      <a href="#/cats" data-v="cats">التصنيفات</a>
+      <a href="#/me" data-v="me">مكتبتي</a>
+    </nav>
+    <div class="search"><span>⌕</span><input id="q" type="search" placeholder="ابحث عن كتاب أو مؤلف أو قارئ"></div>
+    <button class="btn" id="authBtn">دخول</button>
+  </div>
+</header>
+
+<main class="wrap" id="view"></main>
+
+<div id="player">
+  <div class="menu" id="sleepMenu">
+    <button data-m="15">مؤقت النوم: ١٥ دقيقة</button>
+    <button data-m="30">مؤقت النوم: ٣٠ دقيقة</button>
+    <button data-m="60">مؤقت النوم: ساعة</button>
+    <button data-m="-1">آخر الفصل</button>
+    <button data-m="0">إيقاف المؤقت</button>
+  </div>
+  <div class="prow">
+    <div class="pinfo"><b id="pTitle">—</b><span id="pSub"></span></div>
+    <div class="pbtns">
+      <button id="pPrev" title="الفصل السابق">⏮</button>
+      <button id="pBack" title="رجوع ١٥ ثانية">−15</button>
+      <button class="main" id="pPlay" title="تشغيل">▶</button>
+      <button id="pFwd" title="تقديم ١٥ ثانية">+15</button>
+      <button id="pNext" title="الفصل التالي">⏭</button>
+      <button id="pSpeed" title="السرعة">1×</button>
+      <button id="pSleep" title="مؤقت النوم">⏱</button>
+    </div>
+    <div class="pseekrow">
+      <span class="t" id="pCur">0:00</span>
+      <input type="range" id="pSeek" min="0" max="1000" value="0">
+      <span class="t" id="pDur">0:00</span>
+    </div>
+  </div>
+</div>
+<audio id="au" preload="none"></audio>
+
+<div class="shade" id="shade"></div>
+<div class="modal" id="authModal">
+  <h3 id="authTitle">تسجيل الدخول</h3>
+  <p class="hint">حسابك يحفظ «مكتبتي» وموضع الاستماع على هذا الجهاز. كل الكتب مجانية بالكامل.</p>
+  <label>البريد الإلكتروني</label>
+  <input id="authEmail" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com">
+  <label>كلمة المرور</label>
+  <input id="authPass" type="password" autocomplete="current-password" placeholder="••••••••">
+  <div class="err" id="authErr"></div>
+  <div class="acts">
+    <button class="btn solid" id="authGo">دخول</button>
+    <button class="btn" id="authSwap">إنشاء حساب</button>
+    <button class="btn" id="authGuest">استخدام بدون حساب</button>
+    <button class="btn" id="authOut" style="display:none">خروج</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var CATALOG_URLS=[
+ "https://raw.githubusercontent.com/modayports2016-hue/maktabatuna-releases/main/catalog-extra.json",
+ "./catalog-extra.json"
+];
+var FIREBASE_KEY="AIzaSyDCmHGfR7N_56P6oPb3OuHd2_iRPr-V_vE";
+var FADE_MS=20000;
+
+var books=[],byId={},catTree={},state={view:"home",q:"",cat:"",sort:"default",bookId:null};
+var au=document.getElementById("au"),player=document.getElementById("player");
+var cur={bookId:null,idx:-1};
+var sleepMode=0,sleepEnd=0,sleepVol=1,sleepTimer=null;
+var speedIdx=0,SPEEDS=[1,1.25,1.5,2,0.75];
+var user=loadUser();
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("on")},2300)}
+function fmt(sec){sec=Math.max(0,Math.floor(sec||0));var h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return (h?h+":"+String(m).padStart(2,"0"):m)+":"+String(s).padStart(2,"0")}
+function fmtDur(d){if(!d)return "";if(/^\d+:\d+/.test(d))return d;var p=d.split(":").map(Number);if(p.some(isNaN))return d;var s=0;if(p.length===3)s=p[0]*3600+p[1]*60+p[2];else if(p.length===2)s=p[0]*60+p[1];return s?fmt(s):d}
+function uid(){return user&&user.uid?user.uid:"guest"}
+
+/* ---------- storage ---------- */
+function store(k,v){try{localStorage.setItem("mk:"+uid()+":"+k,JSON.stringify(v))}catch(e){}}
+function load(k,d){try{var r=localStorage.getItem("mk:"+uid()+":"+k);return r?JSON.parse(r):d}catch(e){return d}}
+function loadUser(){try{return JSON.parse(localStorage.getItem("mk:user")||"null")}catch(e){return null}}
+function saveUser(u){user=u;try{u?localStorage.setItem("mk:user",JSON.stringify(u)):localStorage.removeItem("mk:user")}catch(e){}}
+function favs(){return load("favs",[])}
+function toggleFav(id){var f=favs(),i=f.indexOf(id);if(i>=0)f.splice(i,1);else f.push(id);store("favs",f);return i<0}
+function progress(){return load("progress",{})}
+function setProgress(bookId,idx,pos){var p=progress();p[bookId]={i:idx,pos:Math.floor(pos||0),ts:Date.now()};store("progress",p)}
+function listens(){return load("listens",{})}
+function addListen(bookId,sec){var l=listens();l[bookId]=(l[bookId]||0)+sec;store("listens",l)}
+
+/* ---------- catalog ---------- */
+function loadCatalog(){
+  var i=0;
+  function next(){
+    if(i>=CATALOG_URLS.length){render();return}
+    var url=CATALOG_URLS[i++]+"?x="+Date.now();
+    fetch(url,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+      var list=Array.isArray(d)?d:(d.books||[]);
+      if(!list.length)throw 0;
+      books=list.filter(function(b){return b&&b.id&&b.title&&Array.isArray(b.chapters)&&b.chapters.length&&b.chapters.length<=500});
+      books.forEach(function(b){byId[b.id]=b});
+      buildCats();
+      render();
+    }).catch(function(){next()});
+  }
+  next();
+}
+function buildCats(){
+  catTree={};
+  books.forEach(function(b){
+    var c=b.category||"غير مصنف";
+    var parts=c.split("›").map(function(s){return s.trim()});
+    var top=parts[0];
+    catTree[top]=catTree[top]||{n:0,subs:{}};
+    catTree[top].n++;
+    if(parts[1])catTree[top].subs[parts[1]]=(catTree[top].subs[parts[1]]||0)+1;
+  });
+}
+function chaptersCount(b){return (b.chapters||[]).length}
+function totalDur(b){var s=0;(b.chapters||[]).forEach(function(c){s+=parseDur(c.duration)});return s}
+function parseDur(d){if(!d)return 0;var p=String(d).split(":").map(Number);if(p.some(isNaN))return 0;if(p.length===3)return p[0]*3600+p[1]*60+p[2];if(p.length===2)return p[0]*60+p[1];return 0}
+
+/* ---------- views ---------- */
+function coverHtml(b,cls){
+  var t=esc(b.title||"");
+  var inner='<div class="orn"></div><div class="ph">'+t+'</div>';
+  if(b.coverUrl)inner='<img src="'+esc(b.coverUrl)+'" alt="" loading="lazy" onerror="this.remove()">'+inner;
+  return '<div class="'+(cls||"cover")+'">'+inner+'</div>';
+}
+function cardHtml(b){
+  return '<a class="card" href="#/book/'+esc(b.id)+'">'+coverHtml(b)+
+   '<div class="meta"><p class="t">'+esc(b.title)+'</p><div class="s">'+esc(b.author||b.reader||b.category||"")+'</div></div></a>';
+}
+function render(){
+  var v=$("view"),h=location.hash.replace(/^#\/?/,"");
+  var parts=h.split("/");
+  state.view=parts[0]||"home";
+  document.querySelectorAll("#nav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("data-v")===state.view)});
+  if(state.view==="book"&&parts[1]){renderBook(parts[1]);return}
+  if(state.view==="books"){renderBooks();return}
+  if(state.view==="cats"){renderCats();return}
+  if(state.view==="me"){renderMe();return}
+  renderHome();
+}
+function renderHome(){
+  var newest=books.slice().reverse().slice(0,12);
+  var l=listens();
+  var most=books.slice().sort(function(a,b){return (l[b.id]||0)-(l[a.id]||0)}).slice(0,12);
+  if(!Object.keys(l).length)most=books.slice(0,12);
+  var cats=Object.keys(catTree).sort(function(a,b){return catTree[b].n-catTree[a].n}).slice(0,10);
+  var html='<section class="hero"><h1>علم العالمين — مكتبتك الصوتية في جيبك</h1>'+
+   '<p>كتب ودروس صوتية تُسمع في المتصفح مباشرة، بلا تسجيل إلزامي وبلا مقابل. اختر كتابًا وابدأ الاستماع، وموضعك يُحفظ تلقائيًا.</p>'+
+   '<div class="stats"><div><b>'+books.length+'</b> عمل صوتي</div><div><b>'+Object.keys(catTree).length+'</b> تصنيفًا رئيسيًا</div><div><b>'+books.reduce(function(s,b){return s+chaptersCount(b)},0)+'</b> فصلًا</div></div></section>';
+  html+='<h2 class="sec">أحدث الإضافات</h2><div class="rail">'+newest.map(cardHtml).join("")+'</div>';
+  html+='<h2 class="sec">الأكثر استماعًا عندك</h2><div class="rail">'+most.map(cardHtml).join("")+'</div>';
+  html+='<h2 class="sec">تصفّح بالتصنيفات</h2><div class="chips">'+cats.map(function(c){
+    return '<button class="chip" data-cat="'+esc(c)+'">'+esc(c)+' <span style="opacity:.6">('+catTree[c].n+')</span></button>'}).join("")+'</div>';
+  $("view").innerHTML=html;
+  document.querySelectorAll('[data-cat]').forEach(function(el){el.onclick=function(){state.cat=el.getAttribute("data-cat");location.hash="#/books"}});
+}
+function filtered(){
+  var q=state.q.trim().toLowerCase();
+  return books.filter(function(b){
+    if(state.cat){
+      var c=b.category||"";
+      if(c.indexOf(state.cat)!==0&&c.split("›")[0].trim()!==state.cat)return false;
+    }
+    if(!q)return true;
+    return (b.title||"").toLowerCase().indexOf(q)>=0||(b.author||"").toLowerCase().indexOf(q)>=0||(b.reader||"").toLowerCase().indexOf(q)>=0||(b.category||"").toLowerCase().indexOf(q)>=0;
+  });
+}
+function renderBooks(){
+  var list=filtered();
+  if(state.sort==="title")list.sort(function(a,b){return (a.title||"").localeCompare(b.title||"","ar")});
+  else if(state.sort==="chapters")list.sort(function(a,b){return chaptersCount(b)-chaptersCount(a)});
+  var html='<h2 class="sec">الكتب</h2><div class="toolbar">'+
+   '<select id="fCat"><option value="">كل التصنيفات</option>'+Object.keys(catTree).sort().map(function(c){
+     return '<option value="'+esc(c)+'"'+(state.cat===c?" selected":"")+'>'+esc(c)+' ('+catTree[c].n+')</option>'}).join("")+'</select>'+
+   '<select id="fSort"><option value="default"'+(state.sort==="default"?" selected":"")+'>الترتيب الافتراضي</option>'+
+     '<option value="title"'+(state.sort==="title"?" selected":"")+'>حسب الاسم</option>'+
+     '<option value="chapters"'+(state.sort==="chapters"?" selected":"")+'>الأكثر فصولًا</option></select>'+
+   '<span style="color:var(--muted);font-size:13px">'+list.length+' نتيجة</span></div>';
+  html+= list.length? '<div class="grid">'+list.map(cardHtml).join("")+'</div>' : '<div class="empty">لا يوجد كتاب مطابق. جرّب كلمة أخرى.</div>';
+  $("view").innerHTML=html;
+  $("fCat").onchange=function(){state.cat=this.value;renderBooks()};
+  $("fSort").onchange=function(){state.sort=this.value;renderBooks()};
+}
+function renderCats(){
+  var keys=Object.keys(catTree).sort(function(a,b){return catTree[b].n-catTree[a].n});
+  var html='<h2 class="sec">التصنيفات</h2><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(210px,1fr))">';
+  keys.forEach(function(c){
+    html+='<div class="card" style="padding:14px"><b style="font-size:15px;color:var(--gold2)">'+esc(c)+'</b>'+
+     '<div style="color:var(--muted);font-size:12.5px;margin-top:6px">'+catTree[c].n+' عمل صوتي</div>'+
+     '<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px">'+Object.keys(catTree[c].subs).sort().slice(0,4).map(function(s){
+       return '<button class="chip" data-cat="'+esc(c+' › '+s)+'" style="font-size:11.5px;padding:4px 9px">'+esc(s)+'</button>'}).join("")+'</div></div>';
+  });
+  html+='</div>';
+  $("view").innerHTML=html;
+  document.querySelectorAll('[data-cat]').forEach(function(el){el.onclick=function(){state.cat=el.getAttribute("data-cat");location.hash="#/books"}});
+}
+function renderBook(id){
+  var b=byId[id];
+  if(!b){$("view").innerHTML='<div class="empty">الكتاب غير موجود. <a href="#/books" style="color:var(--gold2)">عودة للمكتبة</a></div>';return}
+  var p=progress()[b.id];
+  var isFav=favs().indexOf(b.id)>=0;
+  var html='<div class="bookhead"><div class="bigcover">'+coverHtml(b)+'</div><div style="flex:1;min-width:220px">'+
+   '<h1>'+esc(b.title)+'</h1><div class="sub">'+
+   (b.author?'<div>المؤلف: '+esc(b.author)+'</div>':'')+
+   (b.reader?'<div>القارئ: '+esc(b.reader)+'</div>':'')+
+   (b.category?'<div>التصنيف: '+esc(b.category)+'</div>':'')+
+   '<div>'+chaptersCount(b)+' فصلًا · '+(totalDur(b)?fmt(totalDur(b))+' إجمالًا':'')+'</div></div>'+
+   '<div class="acts" style="display:flex;gap:9px;margin-top:14px;flex-wrap:wrap">'+
+   '<button class="btn solid" id="bPlay">'+(p?'متابعة من '+fmt(p.pos):'تشغيل')+'</button>'+
+   '<button class="btn" id="bFav">'+(isFav?'في مكتبتي ✓':'أضف إلى مكتبتي')+'</button></div>'+
+   (b.description?'<p class="desc">'+esc(b.description)+'</p>':'')+
+   '</div></div>';
+  html+='<h2 class="sec">الفصول</h2><ul class="chlist">'+b.chapters.map(function(c,i){
+    var on=(cur.bookId===b.id&&cur.idx===i);
+    return '<li class="'+(on?"on":"")+'"><span class="n">'+(i+1)+'</span><span class="tt">'+esc(c.title||("الفصل "+(i+1)))+'</span>'+
+     '<span class="du">'+esc(fmtDur(c.duration))+'</span><button class="btn sm" data-play="'+i+'">▶</button></li>';
+  }).join("")+'</ul>';
+  $("view").innerHTML=html;
+  $("bPlay").onclick=function(){var i=p?p.i:0;var pos=p?p.pos:0;playChapter(b.id,i,pos)};
+  $("bFav").onclick=function(){var added=toggleFav(b.id);toast(added?"أُضيف إلى مكتبتي":"أُزيل من مكتبتي");renderBook(b.id)};
+  document.querySelectorAll('[data-play]').forEach(function(el){el.onclick=function(){playChapter(b.id,+el.getAttribute("data-play"),0)}});
+}
+function renderMe(){
+  var f=favs().map(function(id){return byId[id]}).filter(Boolean);
+  var p=progress(),cont=Object.keys(p).map(function(id){
+    var b=byId[id];return b?{b:b,p:p[id]}:null}).filter(Boolean).sort(function(a,b){return b.p.ts-a.p.ts});
+  var html='<h2 class="sec">مكتبتي</h2>';
+  html+= user? '<p style="color:var(--muted);font-size:13px;margin:0 0 6px">مسجّل الدخول: '+esc(user.email||user.name||"")+'</p>' :
+   '<p style="color:var(--muted);font-size:13px;margin:0 0 6px">أنت تستخدم الموقع بدون حساب، والمحفوظات على هذا الجهاز فقط. <button class="btn sm" id="meLogin" style="margin-inline-start:8px">تسجيل الدخول</button></p>';
+  html+='<h2 class="sec">تابع الاستماع</h2>';
+  html+= cont.length? '<div class="grid">'+cont.slice(0,12).map(function(x){
+      return '<a class="card" href="#/book/'+esc(x.b.id)+'">'+coverHtml(x.b)+'<div class="meta"><p class="t">'+esc(x.b.title)+'</p>'+
+      '<div class="s">الفصل '+(x.p.i+1)+' · '+fmt(x.p.pos)+'</div></div></a>'}).join("")+'</div>' :
+    '<div class="empty">لم تبدأ الاستماع لشيء بعد.</div>';
+  html+='<h2 class="sec">المفضلة</h2>';
+  html+= f.length? '<div class="grid">'+f.map(cardHtml).join("")+'</div>' : '<div class="empty">لا يوجد شيء في المفضلة بعد.</div>';
+  $("view").innerHTML=html;
+  if($("meLogin"))$("meLogin").onclick=openAuth;
+}
+
+/* ---------- player ---------- */
+function playChapter(bookId,idx,pos){
+  var b=byId[bookId];if(!b)return;
+  var ch=b.chapters[idx];if(!ch)return;
+  cur.bookId=bookId;cur.idx=idx;
+  au.src=ch.url;
+  au.playbackRate=SPEEDS[speedIdx];
+  au.load();
+  if(pos>0){au.addEventListener("loadedmetadata",function once(){try{au.currentTime=pos}catch(e){}au.removeEventListener("loadedmetadata",once)})}
+  au.play().catch(function(){toast("اضغط تشغيل لبدء الصوت")});
+  player.classList.add("on");
+  updatePlayerInfo();
+  if(state.view==="book")renderBook(bookId);
+}
+function updatePlayerInfo(){
+  var b=byId[cur.bookId];
+  if(!b)return;
+  var ch=b.chapters[cur.idx]||{};
+  $("pTitle").textContent=ch.title||b.title;
+  $("pSub").textContent=b.title+(b.reader?" · "+b.reader:"");
+}
+au.addEventListener("play",function(){$("pPlay").textContent="Ⅱ";player.classList.add("on")});
+au.addEventListener("pause",function(){$("pPlay").textContent="▶";saveNow()});
+au.addEventListener("timeupdate",function(){
+  if(!au.duration)return;
+  $("pSeek").value=Math.round(au.currentTime/au.duration*1000);
+  $("pCur").textContent=fmt(au.currentTime);
+  $("pDur").textContent=fmt(au.duration);
+  if(Math.floor(au.currentTime)%5===0)saveNow();
+});
+au.addEventListener("ended",function(){
+  if(sleepMode===2){sleepStop("تم إيقاف التشغيل في نهاية الفصل");return}
+  var b=byId[cur.bookId];
+  if(b&&cur.idx<b.chapters.length-1)playChapter(cur.bookId,cur.idx+1,0);
+  else{sleepStop("تم إيقاف التشغيل")}
+});
+function saveNow(){
+  if(!cur.bookId)return;
+  setProgress(cur.bookId,cur.idx,au.currentTime);
+  addListen(cur.bookId,0.5);
+}
+$("pPlay").onclick=function(){if(au.paused)au.play().catch(function(){});else au.pause()};
+$("pFwd").onclick=function(){au.currentTime=Math.min((au.duration||1e9),au.currentTime+15)};
+$("pBack").onclick=function(){au.currentTime=Math.max(0,au.currentTime-15)};
+$("pNext").onclick=function(){var b=byId[cur.bookId];if(b&&cur.idx<b.chapters.length-1)playChapter(cur.bookId,cur.idx+1,0)};
+$("pPrev").onclick=function(){if(cur.idx>0)playChapter(cur.bookId,cur.idx-1,0)};
+$("pSeek").oninput=function(){if(au.duration)au.currentTime=this.value/1000*au.duration};
+$("pSpeed").onclick=function(){speedIdx=(speedIdx+1)%SPEEDS.length;au.playbackRate=SPEEDS[speedIdx];$("pSpeed").textContent=SPEEDS[speedIdx]+"×";$("pSpeed").classList.toggle("on",SPEEDS[speedIdx]!==1)};
+
+/* ---------- sleep timer ---------- */
+function sleepLabel(){
+  var b=$("pSleep");
+  if(sleepMode===0){b.textContent="⏱";b.classList.remove("on");return}
+  if(sleepMode===2){b.textContent="⏱ آخر الفصل"}
+  else{b.textContent="⏱ "+Math.max(1,Math.ceil((sleepEnd-Date.now())/60000))+"د"}
+  b.classList.add("on");
+}
+function sleepClear(){if(sleepTimer){clearInterval(sleepTimer);sleepTimer=null}}
+function sleepStop(msg){
+  sleepClear();
+  saveNow();
+  try{au.pause()}catch(e){}
+  try{au.volume=sleepVol}catch(e){}
+  sleepMode=0;sleepEnd=0;sleepLabel();
+  if(msg)toast(msg);
+}
+function sleepTick(){
+  if(sleepMode===0){sleepClear();return}
+  var left;
+  if(sleepMode===1)left=sleepEnd-Date.now();
+  else{
+    if(!au.duration||!isFinite(au.duration))return;
+    left=(au.duration-au.currentTime)*1000;
+  }
+  if(left<=0){sleepStop(sleepMode===1?"تم إيقاف التشغيل بمؤقت النوم":"تم إيقاف التشغيل في نهاية الفصل");return}
+  if(left<=FADE_MS){if(!(sleepVol>0.01))sleepVol=1;try{au.volume=Math.max(0,sleepVol*left/FADE_MS)}catch(e){}}
+  else{try{if(au.volume!==sleepVol)au.volume=sleepVol}catch(e){}}
+  sleepLabel();
+}
+function sleepSet(m){
+  sleepClear();
+  $("sleepMenu").classList.remove("on");
+  if(m===0){sleepStop("تم إيقاف مؤقت النوم");return}
+  sleepVol=au.volume>0.01?au.volume:1;
+  if(m<0){sleepMode=2;toast("سيتوقف التشغيل في نهاية هذا الفصل")}
+  else{sleepMode=1;sleepEnd=Date.now()+m*60000;toast("سيتوقف التشغيل بعد "+m+" دقيقة")}
+  sleepTimer=setInterval(sleepTick,500);
+  sleepLabel();
+}
+$("pSleep").onclick=function(e){e.stopPropagation();$("sleepMenu").classList.toggle("on")};
+document.querySelectorAll("#sleepMenu button").forEach(function(b){b.onclick=function(){sleepSet(parseInt(b.getAttribute("data-m"),10))}});
+document.addEventListener("click",function(e){if(!e.target.closest("#sleepMenu")&&!e.target.closest("#pSleep"))$("sleepMenu").classList.remove("on")});
+
+/* ---------- auth ---------- */
+function openAuth(){
+  $("shade").classList.add("on");$("authModal").classList.add("on");
+  $("authTitle").textContent=user?"حسابك":"تسجيل الدخول";
+  $("authOut").style.display=user?"inline-block":"none";
+  $("authGo").textContent=user?"تحديث الدخول":"دخول";
+  $("authErr").textContent=user?("مسجّل الآن: "+(user.email||user.name||"")):"";
+}
+function closeAuth(){$("shade").classList.remove("on");$("authModal").classList.remove("on")}
+$("shade").onclick=closeAuth;
+$("authBtn").onclick=openAuth;
+$("authGuest").onclick=function(){closeAuth();toast("تستخدم الموقع بدون حساب")};
+$("authOut").onclick=function(){saveUser(null);closeAuth();render();toast("تم الخروج")};
+var authMode="signin";
+$("authSwap").onclick=function(){authMode=authMode==="signin"?"signup":"signin";$("authSwap").textContent=authMode==="signin"?"إنشاء حساب":"لدي حساب";$("authTitle").textContent=authMode==="signin"?"تسجيل الدخول":"إنشاء حساب"};
+$("authGo").onclick=function(){
+  var email=$("authEmail").value.trim(),pass=$("authPass").value;
+  if(!email||!pass){$("authErr").textContent="أدخل البريد وكلمة المرور.";return}
+  var method=authMode==="signup"?"accounts:signUp":"accounts:signInWithPassword";
+  $("authErr").textContent="جارٍ…";
+  fetch("https://identitytoolkit.googleapis.com/v1/"+method+"?key="+FIREBASE_KEY,{
+    method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({email:email,password:pass,returnSecureToken:true})
+  }).then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})}).then(function(res){
+    if(!res.ok){
+      var m=(res.j&&res.j.error&&res.j.error.message)||"";
+      if(m.indexOf("EMAIL_EXISTS")>=0){$("authErr").textContent="البريد مسجّل بالفعل. جرّب الدخول."}
+      else if(m.indexOf("INVALID_LOGIN")>=0||m.indexOf("INVALID_PASSWORD")>=0){$("authErr").textContent="البريد أو كلمة المرور غير صحيحة."}
+      else if(m.indexOf("OPERATION_NOT_ALLOWED")>=0){$("authErr").textContent="تسجيل الدخول بالبريد غير مُفعّل في إعدادات الحساب بعد."}
+      else if(m.indexOf("API_KEY")>=0||m.indexOf("PERMISSION")>=0||m.indexOf("blocked")>=0){$("authErr").textContent="خدمة الحساب لم تُفتح لهذا الموقع بعد."}
+      else{$("authErr").textContent="تعذّر إتمام الدخول: "+(m||"خطأ غير معروف")}
+      return;
+    }
+    saveUser({uid:res.j.localId,email:res.j.email,idToken:res.j.idToken,name:(res.j.displayName||res.j.email||"").split("@")[0]});
+    closeAuth();render();toast("تم تسجيل الدخول");
+  }).catch(function(){$("authErr").textContent="تعذّر الاتصال بخدمة الحساب."});
+};
+
+/* ---------- search + routing ---------- */
+$("q").addEventListener("input",function(){
+  state.q=this.value;
+  if(state.view!=="books"){location.hash="#/books"}
+  renderBooks();
+});
+window.addEventListener("hashchange",function(){render();window.scrollTo(0,0)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){$("sleepMenu").classList.remove("on");closeAuth()}});
+
+/* init */
+loadCatalog();
+})();
+</script>
+</body>
+</html>
