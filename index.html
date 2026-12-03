@@ -653,6 +653,7 @@ function place(){var b=document.getElementById("bsh");if(b&&box.parentNode!==b)b
       window.base=function(u){return /^https?:/.test(u)?u:"https://archive.org/download/"+u};
       if(typeof shelves==="function")shelves();
       rebuildNav();
+      layoutFix();
       if(typeof render==="function")render();
       window.__mkCount=works.length;
     }catch(e){console.warn("mk merge",e)}
@@ -675,6 +676,26 @@ function place(){var b=document.getElementById("bsh");if(b&&box.parentNode!==b)b
       d.onclick=function(){pick(c)};t.appendChild(d);
       var b=el("button","",c);b.type="button";b.setAttribute("data-c",c);b.onclick=function(){pick(c)};ch.appendChild(b);
     });
+  }
+
+  // one page: show the real library on the first screen, hide legacy rows
+  function layoutFix(){
+    try{
+      if(location.hash)history.replaceState(null,"",location.pathname+location.search);
+      if(typeof home==="function")home();
+      var sh=document.getElementById("shelves"); if(sh)sh.classList.remove("hid");
+      var d=document.getElementById("detail"); if(d)d.classList.add("hid");
+      var pg=document.getElementById("pocket")||document.querySelector("section");
+      var s1=document.getElementById("mksearch");
+      if(s1&&pg&&pg.parentNode){ pg.parentNode.insertBefore(s1,pg.nextSibling); }
+      // hide any legacy block that lists old sample books
+      [].slice.call(document.querySelectorAll("section,div")).forEach(function(e){
+        if(e.id==="mksearch"||e.closest&&e.closest("#mksearch"))return;
+        var t=(e.querySelector("h2,h3")||{}).textContent||"";
+        if(/كتب شرعية/.test(t))e.style.display="none";
+      });
+      var ct=document.getElementById("ctg"); if(ct){var sec=ct.closest("section");if(sec)sec.style.display=""}
+    }catch(e){console.warn("mk layout",e)}
   }
   // ---- search box in the hero ----
   function ui(){
@@ -710,6 +731,7 @@ function place(){var b=document.getElementById("bsh");if(b&&box.parentNode!==b)b
   }
   function boot(){
     ui();
+    layoutFix();
     fetch(RAW,{cache:"no-cache"}).then(function(r){return r.json()}).then(apply).catch(function(e){
       console.warn("catalog fetch failed, keeping built-in works",e);
     });
