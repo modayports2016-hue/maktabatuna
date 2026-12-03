@@ -610,6 +610,15 @@ function place(){var b=document.getElementById("bsh");if(b&&box.parentNode!==b)b
 #mkres .it .th{aspect-ratio:2/3;border-radius:10px;background:linear-gradient(160deg,#2a2114,#4a3a1c);border:1px solid rgba(200,162,74,.35);display:flex;align-items:center;justify-content:center;padding:8px;font-size:12px;line-height:1.35;overflow:hidden;color:#f2e6c8}
 #mkres .it .tt{font-size:12px;margin-top:6px;line-height:1.3;opacity:.9;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #mkres .empty{padding:18px 4px;opacity:.7;font-size:14px}
+
+/* one page: category icons and book rows are always part of the home page */
+body:not(.pg-cats) #cats{display:block!important}
+body:not(.pg-books):not(.pg-cats) #shelf{display:block!important}
+body.pg-cats #shelf{display:block!important}
+body.pg #download{display:block!important}
+body.pg #cats{display:block!important}
+body.pg #shelf{display:block!important}
+
 @media(max-width:420px){#mkres .g{grid-template-columns:repeat(3,1fr);gap:12px 8px}#mkres .it .th{font-size:11px}}
 </style>
 <script id="mk-merge-js">
