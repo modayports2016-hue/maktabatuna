@@ -595,4 +595,126 @@ SU='<svg viewBox="0 0 24 24"><path d="M2 17h20v2H2zM5.5 15a6.5 6.5 0 0113 0zM11 
 MS='<svg viewBox="0 0 24 24"><path d="M12 2c1.5 1.4 2 2.6 2 4h-4c0-1.4.5-2.6 2-4zM6 11a6 6 0 0112 0v1h-1v7h-3v-4a2 2 0 00-4 0v4H7v-7H6zM3 9h2v10H3zM19 9h2v10h-2z"/></svg>';
 var T=[["حديث وعلومه","#2f9e58","#4cc46e",BK],["فقه","#e8852a","#f5a94e",SC],["عقيدة","#2d6bd0","#48a2f2",ST],["تفسير","#d6353d","#f07350",SU],["سيرة وتراجم","#a97c57","#7f5f45",MS],["رقائق وتزكية","#7a4fd0","#a37cf0",""],["طلب العلم","#1f9aa0","#3cc3bd",""],["ثقافة وفكر","#5b6b86","#8493b0",""],["روايات","#c0468a","#e56fae",""]];
 T.forEach(function(t){var b=document.createElement("button");b.type="button";b.className="ctl";var i=document.createElement("span");i.className="cti"+(t[3]?"":" pl");i.style.background="linear-gradient(145deg,"+t[2]+","+t[1]+")";if(t[3])i.innerHTML=t[3];var n=document.createElement("span");n.className="ctn";n.textContent=t[0];b.appendChild(i);b.appendChild(n);b.onclick=function(){location.hash="#books";setTimeout(function(){if(window.pick)pick(t[0])},180)};box.appendChild(b)});
-function place(){var b=document.getElementById("bsh");if(b&&box.parentNode!==b)b.insertBefore(box,b.firstChild)}place();new MutationObserver(place).observe(document.body,{childList:true,subtree:true})})()</script></body></html>
+function place(){var b=document.getElementById("bsh");if(b&&box.parentNode!==b)b.insertBefore(box,b.firstChild)}place();new MutationObserver(place).observe(document.body,{childList:true,subtree:true})})()</script><!-- ===== maktabatuna: real catalog inside the intro page (one page) ===== -->
+<style id="mk-merge-css">
+#mksearch{max-width:760px;margin:26px auto 6px;padding:0 18px;position:relative;z-index:5}
+#mksearch .box{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border:1px solid var(--gold2,#c8a24a);border-radius:14px;padding:10px 14px}
+#mksearch input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:inherit;font:inherit;font-size:16px}
+#mksearch input::placeholder{opacity:.55}
+#mksearch .ico{opacity:.7;font-size:18px}
+#mkres{max-width:1100px;margin:8px auto 0;padding:0 18px;display:none}
+#mkres.on{display:block}
+#mkres .cnt{font-size:13px;opacity:.65;margin:6px 2px 12px}
+#mkres .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:14px 12px}
+#mkres .it{cursor:pointer;text-align:center}
+#mkres .it .th{aspect-ratio:2/3;border-radius:10px;background:linear-gradient(160deg,#2a2114,#4a3a1c);border:1px solid rgba(200,162,74,.35);display:flex;align-items:center;justify-content:center;padding:8px;font-size:12px;line-height:1.35;overflow:hidden;color:#f2e6c8}
+#mkres .it .tt{font-size:12px;margin-top:6px;line-height:1.3;opacity:.9;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#mkres .empty{padding:18px 4px;opacity:.7;font-size:14px}
+@media(max-width:420px){#mkres .g{grid-template-columns:repeat(3,1fr);gap:12px 8px}#mkres .it .th{font-size:11px}}
+</style>
+<script id="mk-merge-js">
+(function(){
+  var RAW="https://raw.githubusercontent.com/modayports2016-hue/maktabatuna-releases/main/catalog-extra.json";
+  // catalog category -> one of the site's nine
+  function mapCat(c){
+    c=String(c||"");
+    if(/تفسير/.test(c))return "تفسير";
+    if(/عقيد|توحيد/.test(c))return "عقيدة";
+    if(/فقه|فتوى|فتاوى/.test(c))return "فقه";
+    if(/حديث/.test(c))return "حديث وعلومه";
+    if(/سير|تراجم|تاريخ|أنساب/.test(c))return "سيرة وتراجم";
+    if(/رقائق|تزكية|مواعظ|أذكار|أدعية|أعمال القلوب/.test(c))return "رقائق وتزكية";
+    if(/لغة|نحو|صرف|بلاغة|أصول|مصطلح|علوم القرآن|تجويد|قراءات|طلب العلم/.test(c))return "طلب العلم";
+    if(/أدب|روايات|قصص|ثقافة|فكر|سياسة|اجتماع|فلسفة/.test(c))return "ثقافة وفكر";
+    return "طلب العلم";
+  }
+  function rel(u){
+    var p="https://archive.org/download/";
+    return u.indexOf(p)===0?u.slice(p.length):u;
+  }
+  function apply(list){
+    if(!list||!list.length)return;
+    var works=[],chmap={};
+    list.forEach(function(b){
+      if(!b||!b.title)return;
+      var chs=(b.chapters||[]).filter(function(c){return c&&c.url&&/^https?:/.test(c.url)});
+      if(!chs.length)return;
+      var w={t:b.title,a:b.author||"",c:mapCat(b.category),n:chs.length,r:b.reader||"",i:"",_id:b.id};
+      works.push(w);
+      chmap[b.title]=chs.map(function(c){
+        return [c.title||"",rel(c.url),c.duration||"",(c.mediaType==="video"?1:0)];
+      });
+    });
+    if(!works.length)return;
+    try{
+      window.W.length=0; works.forEach(function(w){W.push(w)});
+      Object.keys(chmap).forEach(function(k){window.CH[k]=chmap[k]});
+      window.hasPlay=function(w){return !!window.CH[w.t]};
+      window.base=function(u){return /^https?:/.test(u)?u:"https://archive.org/download/"+u};
+      if(typeof shelves==="function")shelves();
+      rebuildNav();
+      if(typeof render==="function")render();
+      window.__mkCount=works.length;
+    }catch(e){console.warn("mk merge",e)}
+  }
+
+  // rebuild category icons + filter chips from the real data; empty categories stay hidden
+  function rebuildNav(){
+    var t=document.getElementById("ctg"), ch=document.getElementById("chips");
+    if(!t||!ch||typeof el!=="function")return;
+    t.innerHTML=""; ch.innerHTML="";
+    var all=el("button","on","الكل ("+ar(window.W.length)+")");all.type="button";all.setAttribute("data-c","");
+    all.onclick=function(){cur="";render()};ch.appendChild(all);
+    CATS.forEach(function(c){
+      if(!cnt(c))return;                       // zero -> hidden, comes back on its own when content is added
+      var d=el("button","ct");d.type="button";
+      var im=el("img");var ic=ICO[c];
+      if(ic){im.src=ic;im.className="ico"}else{im.src=IM["cat-"+IMG[c]+".jpg"]}
+      im.alt="";d.appendChild(im);
+      var lb=el("b","",c);var n=cnt(c);lb.appendChild(el("small","",n===1?"عمل واحد":ar(n)+" أعمال"));d.appendChild(lb);
+      d.onclick=function(){pick(c)};t.appendChild(d);
+      var b=el("button","",c);b.type="button";b.setAttribute("data-c",c);b.onclick=function(){pick(c)};ch.appendChild(b);
+    });
+  }
+  // ---- search box in the hero ----
+  function ui(){
+    if(document.getElementById("mksearch"))return;
+    var host=document.getElementById("shelves");
+    if(!host||!host.parentNode)return;
+    var d=document.createElement("div");d.id="mksearch";
+    d.innerHTML='<div class="box"><span class="ico">⌕</span><input id="mkq" type="search" placeholder="ابحث عن كتاب أو مؤلف…" aria-label="بحث"></div><div id="mkres"><div class="cnt"></div><div class="g"></div></div>';
+    host.parentNode.insertBefore(d,host);
+    var q=document.getElementById("mkq"),res=document.getElementById("mkres"),g=res.querySelector(".g"),cnt=res.querySelector(".cnt");
+    function norm(s){return String(s||"").replace(/[\u064B-\u0652\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").toLowerCase()}
+    function go(){
+      var v=norm(q.value.trim());
+      if(v.length<2){res.classList.remove("on");g.innerHTML="";return}
+      var hits=window.W.filter(function(w){return norm(w.t).indexOf(v)>=0||norm(w.a).indexOf(v)>=0}).slice(0,60);
+      res.classList.add("on");cnt.textContent=hits.length?(hits.length+" نتيجة"):"";
+      g.innerHTML="";
+      if(!hits.length){res.querySelector(".g").innerHTML='<div class="empty">مفيش نتائج مطابقة.</div>';return}
+      hits.forEach(function(w){
+        var it=document.createElement("div");it.className="it";
+        it.innerHTML='<div class="th"></div><div class="tt"></div>';
+        it.querySelector(".th").textContent=w.t;
+        it.querySelector(".tt").textContent=w.t+(w.a?" — "+w.a:"");
+        it.onclick=function(){
+          if(window.hasPlay&&hasPlay(w))openPlay(w);
+          else{location.hash="#books";setTimeout(function(){if(typeof pick==="function")pick(w.c)},180)}
+        };
+        g.appendChild(it);
+      });
+    }
+    q.addEventListener("input",go);
+    q.addEventListener("keydown",function(e){if(e.key==="Enter")go()});
+  }
+  function boot(){
+    ui();
+    fetch(RAW,{cache:"no-cache"}).then(function(r){return r.json()}).then(apply).catch(function(e){
+      console.warn("catalog fetch failed, keeping built-in works",e);
+    });
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
+})();
+</script>
+</body></html>
