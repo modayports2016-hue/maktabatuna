@@ -1,0 +1,73 @@
+name: hero-copper
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  hero:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: install pillow
+        run: pip install pillow
+      - name: recolor hero artwork to copper
+        run: |
+          cat > /tmp/hero.py <<'PY'
+          import re, base64, io
+          from PIL import Image, ImageOps, ImageEnhance
+
+          STOPS = [(0.00,(12,8,6)),(0.18,(36,26,20)),(0.40,(107,63,29)),(0.62,(168,98,52)),(0.82,(200,125,67)),(1.00,(240,226,204))]
+          def ramp(l):
+              for i in range(len(STOPS)-1):
+                  a,ca = STOPS[i]; b,cb = STOPS[i+1]
+                  if a <= l <= b:
+                      t = (l-a)/(b-a) if b > a else 0
+                      return tuple(int(ca[k]+(cb[k]-ca[k])*t) for k in range(3))
+              return STOPS[-1][1]
+
+          def recolor(im, keep=0.10):
+              im = im.convert('RGB')
+              lum = ImageEnhance.Contrast(ImageOps.grayscale(im)).enhance(1.08)
+              luts = [bytearray(256) for _ in range(3)]
+              for i in range(256):
+                  c = ramp(i/255.0)
+                  for k in range(3):
+                      luts[k][i] = c[k]
+              tone = Image.merge('RGB', [lum.point(bytes(luts[k])) for k in range(3)])
+              return Image.blend(tone, im, keep)
+
+          p = 'index.html'
+          s = open(p, encoding='utf-8').read()
+          if 'mk-hero-copper' in s:
+              print('already done')
+              raise SystemExit(0)
+          runs = [(m.start(), m.group(1)) for m in re.finditer(r'([A-Za-z0-9+/]{20000,}={0,2})', s)]
+          n = 0
+          for pos, b in runs:
+              raw = base64.b64decode(b + '='*(-len(b) % 4))
+              if raw[:3] != b'\xff\xd8\xff':
+                  continue
+              try:
+                  im = Image.open(io.BytesIO(raw))
+              except Exception:
+                  continue
+              if im.size[0] != 1280 or im.size[1] not in (595, 610):
+                  continue
+              out = recolor(im)
+              buf = io.BytesIO()
+              out.save(buf, 'JPEG', quality=80, optimize=True)
+              nb = base64.b64encode(buf.getvalue()).decode()
+              if b in s:
+                  s = s.replace(b, nb)
+                  n += 1
+                  print('recolored', im.size, len(b), '->', len(nb))
+          s = s.replace('<head>', '<head><!-- mk-hero-copper -->', 1)
+          open(p, 'w', encoding='utf-8').write(s)
+          print('total', n)
+          PY
+          python3 /tmp/hero.py
+          git config user.name 'maktabatuna-bot'
+          git config user.email 'modayports2016@gmail.com'
+          git add index.html
+          git diff --cached --quiet || git commit -m 'site: copper hero artwork'
+          git push
