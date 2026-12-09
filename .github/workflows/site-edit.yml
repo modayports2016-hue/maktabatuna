@@ -1,0 +1,49 @@
+name: site-edit
+# أداة تعديل index.html (حجمه 6 ميجا، محرر جيتهاب بيرفض يعدله مباشرة)
+# الاستخدام: Actions > site-edit > Run workflow، وحط النص القديم والنص الجديد.
+on:
+  workflow_dispatch:
+    inputs:
+      old:
+        description: 'النص القديم بالحرف'
+        required: true
+      new:
+        description: 'النص الجديد'
+        required: true
+      all:
+        description: 'true = استبدل كل التكرارات، false = أول واحد بس'
+        required: false
+        default: 'true'
+permissions:
+  contents: write
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: replace in index.html
+        env:
+          OLD: ${{ inputs.old }}
+          NEW: ${{ inputs.new }}
+          ALL: ${{ inputs.all }}
+        run: |
+          python3 - <<'PY'
+          import os
+          old = os.environ['OLD']
+          new = os.environ['NEW']
+          allrep = os.environ.get('ALL', 'true').strip().lower() == 'true'
+          p = 'index.html'
+          s = open(p, encoding='utf-8').read()
+          n = s.count(old)
+          if n == 0:
+              print('NOT FOUND: no match in index.html')
+              raise SystemExit(1)
+          s = s.replace(old, new) if allrep else s.replace(old, new, 1)
+          open(p, 'w', encoding='utf-8').write(s)
+          print('replaced', n if allrep else 1, 'of', n, 'occurrence(s)')
+          PY
+          git config user.name 'maktabatuna-bot'
+          git config user.email 'modayports2016@gmail.com'
+          git add index.html
+          git diff --cached --quiet || git commit -m 'site: edit index.html'
+          git push
