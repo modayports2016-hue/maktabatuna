@@ -1,0 +1,41 @@
+name: copper-final
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  final:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: remaining gold and navy tokens to copper
+        run: |
+          cat > /tmp/c4.py <<'PY'
+          import re
+          PAIRS = [
+    ('#e6b865', '#c87d43'),
+    ('#e9c46a', '#c87d43'),
+    ('#c8a24a', '#a96334'),
+    ('#f5b21b', '#d98a4a'),
+    ('#f59a3c', '#d98a4a'),
+    ('#14213a', '#241a14'),
+    ('#0d1626', '#150f0b'),
+    ('#0c1118', '#150f0b'),
+    ('#1c2c44', '#2b2018'),
+          ]
+          p = 'index.html'
+          s = open(p, encoding='utf-8').read()
+          total = 0
+          for a, b in PAIRS:
+              s, n = re.subn(re.escape(a), b, s, flags=re.I)
+              total += n
+              print(a, n)
+          open(p, 'w', encoding='utf-8').write(s)
+          print('total', total)
+          PY
+          python3 /tmp/c4.py
+          git config user.name 'maktabatuna-bot'
+          git config user.email 'modayports2016@gmail.com'
+          git add index.html
+          git diff --cached --quiet || git commit -m 'site: copper gradients and remaining gold accents'
+          git push
