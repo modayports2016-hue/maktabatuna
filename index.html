@@ -651,7 +651,7 @@ body.pg #shelf{display:block!important}
       var chs=(b.chapters||[]).filter(function(c){return c&&c.url&&/^https?:/.test(c.url)});
       if(!chs.length)return;
       var w={t:b.title,a:b.author||"",c:mapCat(b.category),n:chs.length,r:b.reader||"",i:"",_id:b.id};
-      try{if(b.coverUrl&&/^https?:/.test(b.coverUrl)){window.IM=window.IM||{};var _ck="cv_"+b.id;window.IM[_ck]=b.coverUrl;w.i=_ck}}catch(e){}
+      try{if(b.coverUrl&&/^https?:/.test(b.coverUrl)){var _cu=b.coverUrl;var _m=_cu.match(/drive\.usercontent\.google\.com\/download\?id=([\w-]{10,})/)||_cu.match(/drive\.google\.com\/(?:file\/d\/|thumbnail\?id=)([\w-]{10,})/);if(_m)_cu="https://drive.google.com/thumbnail?id="+_m[1]+"&sz=w320";window.IM=window.IM||{};var _ck="cv_"+b.id;window.IM[_ck]=_cu;w.i=_ck}}catch(e){}
       works.push(w);
       chmap[b.title]=chs.map(function(c){
         return [c.title||"",rel(c.url),c.duration||"",(c.mediaType==="video"?1:0)];
