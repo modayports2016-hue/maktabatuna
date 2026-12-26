@@ -416,7 +416,7 @@ var rest=arr.filter(function(w){return !shOf(w)});if(rest.length){if(seen.length
 })();</script><script>(function(){var au=document.getElementById("au"),cur=null,idx=0,CHL=[],spd=[1,1.25,1.5,0.75],si=0;
 var $=function(i){return document.getElementById(i)};
 function fm(s){s=Math.floor(s||0);var m=Math.floor(s/60),x=s%60;return m+":"+(x<10?"0":"")+x}
-function base(u){return "https://archive.org/download/"+u}
+function base(u){return /^https?:/.test(u)?u:"https://archive.org/download/"+u}
 window.hasPlay=function(w){return !!(CH&&CH[w.t])};
 window.openPlay=function(w){location.hash="#play/"+(w.e?"e"+EW.indexOf(w):W.indexOf(w))};
 function cover(w){var c=$("plc");c.innerHTML="";var sk=window.shOf&&shOf(w);if(sk&&sk.photo){var im0=document.createElement("img");im0.alt="";im0.src=sk.photo;c.appendChild(im0)}else if(w.i){var im=document.createElement("img");im.alt="";im.src=IM[w.i];c.appendChild(im)}else{var p=document.createElement("div");p.className="ph k"+(CATS.indexOf(w.c)%9);p.textContent=w.t;c.appendChild(p)}}
