@@ -1,0 +1,24 @@
+name: supabase-keepalive
+# يمنع توقف مشروع سوبابيز (الخطة المجانية بتوقف المشروع بعد ٧ أيام بدون نشاط).
+# بينادي دالة visit_stats كل يوم — أي طلب على قاعدة البيانات بيتحسب نشاط. مجاني على ريبو عام.
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: ping supabase rest
+        env:
+          SB_KEY: sb_publishable_hu9vY9bjDDvxvK9ygzSBXw_MAE9IXI8
+        run: |
+          code=$(curl -s -o /tmp/out.json -w '%{http_code}' -X POST \
+            "https://jwemlbfcyzlqcqetznib.supabase.co/rest/v1/rpc/visit_stats" \
+            -H "apikey: $SB_KEY" -H "Authorization: Bearer $SB_KEY" \
+            -H "Content-Type: application/json" -d '{}')
+          echo "http $code"
+          cat /tmp/out.json || true
+          test "$code" = "200"
